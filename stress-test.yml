@@ -1,0 +1,14 @@
+config:
+  target: "http://localhost:5007"
+  phases:
+    - duration: 60       # test runs for 60 seconds
+      arrivalRate: 20    # 20 new requests per second
+
+scenarios:
+  - name: "Login Test"
+    flow:
+      - post:
+          url: "/api/auth/login"
+          json:
+            email: "noha@email.com"
+            password: "123456"

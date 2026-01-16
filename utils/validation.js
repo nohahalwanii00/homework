@@ -1,8 +1,11 @@
-export function isValidJSON(text) {
-  try {
-    JSON.parse(text);
-    return true;
-  } catch {
-    return false;
+export function isValidJSON(value) {
+  if (typeof value === "string") {
+    try {
+      JSON.parse(value);
+      return true;
+    } catch {
+      return false;
+    }
   }
+  return value !== null && typeof value === "object";
 }

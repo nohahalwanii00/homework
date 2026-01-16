@@ -1,0 +1,40 @@
+2026-01-16T13:14:57.042Z [INFO]: GET /api-docs/
+2026-01-16T13:14:57.081Z [INFO]: GET /api-docs/swagger-ui.css
+2026-01-16T13:14:57.091Z [INFO]: GET /api-docs/swagger-ui-bundle.js
+2026-01-16T13:14:57.093Z [INFO]: GET /api-docs/swagger-ui-init.js
+2026-01-16T13:14:57.097Z [INFO]: GET /api-docs/swagger-ui-standalone-preset.js
+2026-01-16T13:15:23.488Z [WARN]: Access denied - no token - IP: ::1
+2026-01-16T13:15:40.235Z [WARN]: Access denied - no token - IP: ::1
+2026-01-16T13:15:41.824Z [WARN]: Access denied - no token - IP: ::1
+2026-01-16T13:16:39.947Z [WARN]: Access denied - no token - IP: ::1
+2026-01-16T13:16:43.344Z [WARN]: Access denied - no token - IP: ::1
+2026-01-16T13:17:12.887Z [WARN]: Invalid JSON sent to /login
+2026-01-16T13:18:31.075Z [WARN]: Invalid JSON sent to /login
+2026-01-16T13:27:03.813Z [INFO]: GET /api-docs/
+2026-01-16T13:27:03.837Z [INFO]: GET /api-docs/swagger-ui.css
+2026-01-16T13:27:03.839Z [INFO]: GET /api-docs/swagger-ui-bundle.js
+2026-01-16T13:27:03.842Z [INFO]: GET /api-docs/swagger-ui-standalone-preset.js
+2026-01-16T13:27:03.843Z [INFO]: GET /api-docs/swagger-ui-init.js
+2026-01-16T13:39:54.699Z [WARN]: Access denied - no token - IP: ::1
+2026-01-16T13:39:57.128Z [WARN]: Access denied - no token - IP: ::1
+2026-01-16T13:40:25.677Z [WARN]: Access denied - no token - IP: ::1
+2026-01-16T13:44:24.985Z [WARN]: Access denied - no token - IP: ::1
+2026-01-16T13:47:37.607Z [WARN]: Invalid JSON sent to /register
+2026-01-16T13:48:15.455Z [WARN]: Invalid JSON sent to /register
+2026-01-16T13:49:41.361Z [WARN]: Invalid JSON sent to /register
+2026-01-16T19:51:17.158Z [INFO]: GET /api-docs/
+2026-01-16T19:51:17.196Z [INFO]: GET /api-docs/swagger-ui.css
+2026-01-16T19:51:17.198Z [INFO]: GET /api-docs/swagger-ui-standalone-preset.js
+2026-01-16T19:51:17.203Z [INFO]: GET /api-docs/swagger-ui-init.js
+2026-01-16T19:51:17.206Z [INFO]: GET /api-docs/swagger-ui-bundle.js
+2026-01-16T19:51:47.247Z [WARN]: Invalid JSON sent to /register
+2026-01-16T20:00:16.130Z [INFO]: User registered successfully: noha8@gmail.com
+2026-01-16T20:00:38.615Z [INFO]: User logged in successfully: noha8@gmail.com
+2026-01-16T20:01:36.769Z [INFO]: User registered successfully: noha98@gmail.com
+2026-01-16T20:16:09.669Z [INFO]: GET /api-docs/
+2026-01-16T20:16:09.691Z [INFO]: GET /api-docs/swagger-ui.css
+2026-01-16T20:16:09.695Z [INFO]: GET /api-docs/swagger-ui-bundle.js
+2026-01-16T20:16:09.698Z [INFO]: GET /api-docs/swagger-ui-init.js
+2026-01-16T20:16:09.701Z [INFO]: GET /api-docs/swagger-ui-standalone-preset.js
+2026-01-16T20:16:38.574Z [WARN]: Register failed - email exists: noha@email.com
+2026-01-16T20:16:47.369Z [INFO]: User registered successfully: noygjha@email.com

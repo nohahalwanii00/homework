@@ -1,94 +1,91 @@
+import logger from "../logger.js";
 import pool from "../config/db.js";
 import bcrypt from "bcrypt";
+import { generateToken } from "../utils/jwt.js";
 import { isValidJSON } from "../utils/validation.js";
 
-
+// REGISTER USER
 export const register = async (req, res) => {
-  if (!req.body) {
-    return res.status(400).json({ error: "Request body is missing." });
-  }
-
-  if (!isValidJSON(JSON.stringify(req.body))) {
-    return res.status(400).json({ error: "Invalid JSON format." });
-  }
-
-  const { name, email, password } = req.body;
-
-  const errors = [];
-  if (!name) errors.push("Username is required.");
-  if (!email) errors.push("Email is required.");
-  if (!password) errors.push("Password is required.");
-
-  if (errors.length > 0) {
-    return res.status(400).json({ errors });
-  }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    return res.status(400).json({ error: "Invalid email format" });
-  }
-  if (password.length < 6) {
-    return res
-      .status(400)
-      .json({ error: "Password must be at least 6 characters" });
-  }
-  if (name.length < 3) {
-    return res
-      .status(400)
-      .json({ error: "Username must be at least 3 characters" });
-  }
-
   try {
-    const hash = await bcrypt.hash(password, 10);
+    const { name, email, password } = req.body;
 
-    const sql =
-      "INSERT INTO login (name, email, password) VALUES (?, ?, ?)";
+    if (!name || !email || !password) {
+      logger.warn("Register attempt with missing fields");
+      return res.status(400).json({ error: "All fields are required" });
+    }
+
+    const hash = await bcrypt.hash(password, 10);
+    const sql = "INSERT INTO login (name, email, password) VALUES (?, ?, ?)";
 
     pool.query(sql, [name, email, hash], (err) => {
       if (err) {
         if (err.code === "ER_DUP_ENTRY") {
+          logger.warn(`Register failed - email exists: ${email}`);
           return res.status(400).json({ error: "Email already exists" });
         }
-        return res.status(500).json(err);
+        logger.error(`Register DB error: ${err.message}`);
+        return res.status(500).json({ error: "Server error" });
       }
-      res.status(201).json({ message: "User registered successfully" });
+
+      logger.info(`User registered successfully: ${email}`);
+      return res.status(201).json({ message: "User registered successfully" });
     });
   } catch (err) {
-    res.status(500).json({ error: "Error registering user" });
+    logger.error(`Register catch error: ${err.message}`);
+    return res.status(500).json({ error: "Server error" });
   }
 };
 
-
+// LOGIN USER
 export const login = (req, res) => {
-  const { email, password } = req.body;
+  try {
+    const { email, password } = req.body;
 
-  if (!email || !password) {
-    return res.status(400).json({ error: "Email and password required" });
-  }
-
-  const sql = "SELECT * FROM login WHERE email = ?";
-
-  pool.query(sql, [email], async (err, data) => {
-    if (err) return res.status(500).json(err);
-
-    if (data.length === 0) {
-      return res.status(404).json({ error: "User not found" });
+    if (!email || !password) {
+      logger.warn("Login attempt with missing email or password");
+      return res.status(400).json({ error: "Email and password required" });
     }
 
-    const user = data[0];
-    const isMatch = await bcrypt.compare(password, user.password);
+    const sql = "SELECT * FROM login WHERE email = ?";
 
-    if (!isMatch) {
-      return res.status(401).json({ error: "Wrong email or password" });
-    }
+    pool.query(sql, [email], async (err, data) => {
+      if (err) {
+        logger.error(`Login DB error: ${err.message}`);
+        return res.status(500).json({ error: "Server error" });
+      }
 
-    res.status(200).json({
-      message: "Login successful",
-      user: {
-        id: user.Id,
-        name: user.name,
-        email: user.email,
-      },
+      if (data.length === 0) {
+        logger.warn(`Failed login - user not found: ${email}`);
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      const user = data[0];
+      const isMatch = await bcrypt.compare(password, user.password);
+
+      if (!isMatch) {
+        logger.warn(`Failed login - wrong password: ${email}`);
+        return res.status(401).json({ error: "Wrong email or password" });
+      }
+
+      const token = generateToken({ id: user.id, email: user.email });
+
+      logger.info(`User logged in successfully: ${email}`);
+
+      return res.status(200).json({
+        message: "Login successful",
+        token,
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        },
+      });
     });
-  });
+
+  } 
+  catch (err) {
+    logger.error(`Login catch error: ${err.message}`);
+    return res.status(500).json({ error: "Server error" });
+  }
+  
 };
